@@ -23,7 +23,7 @@ clc;
 %% User Configuration
 
 source_folder = 'RotE';
-destination_folder = 'Ajram_Blur1';
+destination_folder = 'BlurE\Ajram-Blur1';    % change as you proceed 
 img_type = '.png';
 
 % Disk-filter radii used for blur generation
@@ -31,11 +31,10 @@ mask_size = [1 3 5];
 
 % Select source images from the sorted rotation-file list.
 % Configure this range and the global IDs for the intended batch.
-img_list = 1:72000;
+img_list = 1:72000; % from RotE folder 
 
 % Global output ID range for this batch (from the SMAjram Gen Guide)
-output_id_start = 432001;
-output_id_end   = 720000;
+output_id_start = 432001;    output_id_end   = 720000;
 		
 total_images = output_id_end - output_id_start + 1;
 

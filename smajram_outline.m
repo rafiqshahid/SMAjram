@@ -15,17 +15,16 @@ clc;
 %% User configuration
 
 source_folder = 'RotE';
-destination_folder = 'Ajram_Outline1';
+destination_folder = 'Ajram-Out1'; % change as you proceed
 img_type = '.png';
 
 % Select source-image positions from the sorted source-file list.
 % Change these values for each batch using the SMAjram Gen Guide.
-img_list = 1:12000;
+img_list = 1:12000; % from the RotE folder 
 % 
 % Global output ID range for this batch (from the Gen Guide).
-output_id_start = 6552001;
-output_id_end   = 6996000;
-
+output_id_start = 56552001;   output_id_end   = 6996000;
+	
 total_images = output_id_end - output_id_start + 1;
 
 % Outline parameters (preserved from the original function)

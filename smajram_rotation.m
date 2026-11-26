@@ -11,8 +11,8 @@
 
 %% User Configuration
 
-source_folder = 'AjramMain';
-destination_folder = 'AjramRotT';
+source_folder = 'MainE';
+destination_folder = 'RotE';
 img_type = '.png';
 
 % Maximum rotation angle.
