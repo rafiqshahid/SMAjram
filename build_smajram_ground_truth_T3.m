@@ -3,16 +3,16 @@
 fprintf('Program start time: %s\n', datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss'));
 
 %% 2 User configuration
-rootdir = 'D:\MATALBWork\DEREWork'; % F:\DE Data\SMAjram-Zenodo\AjramE'
-folder = 'CombE_V210';% 'Ajram-Out30'; %; 'Comb780ETh4'
+rootdir = 'your_main_directory'; % where your data is placed
+folder = 'your folder name'; % folder that is under the check
 
-gt_excel_name = 'AjramGT-CombEV2.xlsx';% 'Comb780Th4.xlsx';%''; 
-gt_sheetname = 'CombEV210';%
+gt_excel_name = 'your_file.xlsx';%  % use your own file name 
+gt_sheetname = 'your_sheet_name';%
 
-tech_excel_name = 'SMAjramE_TechSpecs_CombV2.xlsx'; % 'SMAjramE_TechSpecsE4.xlsx'; 
-tech_sheetname = 'CombE210'; 
+tech_excel_name = 'your_tech_file.xlsx'; %  
+tech_sheetname = 'your_tech_sheet_name'; 
 
-bad_files_excel = 'CombV2Badfiles.xlsxb'; %'SMAjram_BadFiles-Out.xlsx'; 
+bad_files_excel = 'file_for_errors.xlsx'; % 
 
 %% 3 Prepare source path
 source_path = fullfile(rootdir, folder);
