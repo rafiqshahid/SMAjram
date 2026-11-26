@@ -49,8 +49,8 @@ numFiles = numel(files);
 fprintf('Selected directory:\n%s\n\n', folder);
 fprintf('Archives found: %d\n', numFiles);
 
-if numFiles ~= 11
-    warning('Expected 11 archives, but found %d.', numFiles);
+if numFiles ~= 13
+    warning('Expected 13 archives, but found %d.', numFiles);
 end
 
 %% Processing configuration
