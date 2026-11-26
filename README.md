@@ -9,15 +9,18 @@ The software supports research in optical character recognition (OCR), character
 ## Software Requirements
 
 - **MATLAB R2024b (24.2)** is the tested reference environment.
-- **Image Processing Toolbox (24.2)** was identified as a required product by MATLAB's dependency analysis of the seven MATLAB files.
+- **Image Processing Toolbox** is required for image-processing operations used by the software. The exact toolbox/version requirements can depend on the MATLAB release and code paths.
 - An Excel workbook containing character-context and font information is required to prepare the source resources.
 - The required fonts must be installed in Windows before starting MATLAB.
 
-MATLAB's dependency analysis identified MATLAB R2024b and the Image Processing Toolbox as required. MATLAB did not identify the Computer Vision Toolbox as required. Dependencies may vary if you modify optional features or code paths.
+The earlier dependency review did not identify the Computer Vision Toolbox as required. Dependencies may vary by MATLAB release and code paths, especially if optional features or code are modified.
 
-Compatibility with other MATLAB releases may vary. We observed figure-rendering differences in MATLAB R2025a and R2025b. In the developer's MATLAB R2026b environment, the additional Java font-directory step described below was not required.
+Compatibility with other MATLAB releases may vary. We observed figure-rendering differences in MATLAB R2025a and R2025b. 
+In the developer's MATLAB R2026b environment, the additional Java font-directory step described below was not required.
 
 ## Repository Contents
+
+### MATLAB software
 
 | File | Purpose |
 |---|---|
@@ -25,17 +28,31 @@ Compatibility with other MATLAB releases may vary. We observed figure-rendering 
 | `generate_smajram_characters.m` | Generates the base character images. |
 | `smajram_rotation.m` | Generates rotated image variants. |
 | `smajram_blur.m` | Generates blurred image variants. |
-| `smajram_combination.m` | Generates image and background intensity combinations. |
+| `smajram_combination.m` | Generates image and background intensity combinations (official preserve-original version). |
 | `smajram_outline.m` | Generates outlined image variants. |
-| `build_smajram_ground_truth.m` | Collects image filenames and English class labels and checks technical image properties. |
+| `build_smajram_ground_truth_T3.m` | Builds ground truth and technical-specification reports for the configured dataset folder. |
+| `analyze_smajram_folder.m` | General folder-level image analysis, including gray levels, 0/255 sample counts, image statistics, SHA-256, and exact duplicate detection. |
+| `smajram_archive_sha256.m` | Calculates SHA-256 hashes for dataset archives and generates a report/manifest. |
+| `alarm1.m` | Plays an audible completion alert for long-running MATLAB tasks. Requires `sound-gitar.mp3`. |
+
+### Supporting resources
+
+| File | Purpose |
+|---|---|
+| `shah_ajram240.mat` | Shahmukhi character resource used by the generation workflow. |
+| `font_list50.mat` | Font-list resource used by the generation workflow. |
+| `Shah_AjramnFont_Updated_clean.xlsx` | Source workbook containing character-context and font information. |
+| `sound-gitar.mp3` | Audio file required by `alarm1.m`. Keep it in the working directory when using the alarm utility. |
+
+The repository contains 14 files in total: 10 MATLAB files, 2 MAT resources, 1 Excel workbook (3 sheets), and 1 MP3 audio resource.
 
 ## Input Resources
 
 The resource-preparation script uses this input workbook:
 
-- `Shah_AjramnFont_Updated_clean.xlsx`
+- `Shah_AjramnFont_Updated_clean.xlsx`  (3 sheets)
 
-The workbook contains character-context information in the `ShahAjram` sheet and font information in the `Ajram_Fonts` sheet. The `gen guide` sheet provides a character list and global serial ID ranges for images in the different dataset folders.
+The workbook contains character-context information in the `ShahAjram` sheet and font information in the `Ajram_Fonts` sheet. The `Gen guide` sheet provides a character list and global serial ID ranges for images in the different dataset folders.
 
 The script `prepare_smajram_resources.m` generates:
 
@@ -50,13 +67,13 @@ Correct font configuration is essential for reproducing SMAjram character images
 
 ### Install fonts in Windows first
 
-Install the required fonts in Windows before opening MATLAB. The source workbook `Shah_AjramnFont_Updated_clean.xlsx` contains the font names used by the generation workflow.
+Install the required fonts in Windows before opening MATLAB. The source workbook `Shah_AjramnFont_Updated_clean.xlsx` contains the font names used by the generation workflow (compatible with Matlab 2024b and Windows 10 and 11).
 
 Some fonts are freely available, while others may require access through Adobe Creative Cloud or an applicable Adobe font service. Requirements vary by font. Obtain fonts from appropriate sources and follow their license terms. The software repository does not redistribute font files. Users are responsible for obtaining and installing fonts they are permitted to use.
 
 ### Keyboard and character-entry tools
 
-Keyman and the Microsoft Urdu language support package, including the Urdu keyboard, to prepare character resources and enter Shahmukhi characters accurately. These tools are not required at runtime because the current image-generation workfWe used low uses ASCII class labels.
+Keyman and the Microsoft Urdu language support package, including the Urdu keyboard, may be used to prepare character resources and enter Shahmukhi characters accurately. These tools are not required at runtime because the generation workflow uses ASCII class labels in filenames.
 
 ### Additional setup for MATLAB R2024b
 
@@ -79,16 +96,17 @@ Run the core generation scripts in the following order:
 5. `smajram_combination.m`
 6. `smajram_outline.m`
 
-Run `build_smajram_ground_truth.m` separately for each required image folder and worksheet.
+Run `build_smajram_ground_truth_T3.m` separately for the dataset folder and worksheet configured in its settings. The analyzer and archive checksum utility are independent post-generation tools. `alarm1.m` may be called at the end of a long-running job; its companion MP3 must be available in MATLAB's current working directory.
 
 ### Function dependencies
 
-- `prepare_smajram_resources.m` creates the resources required by the character generator.
-- `generate_smajram_characters.m` produces the base images in `AjramMain`.
-- `smajram_rotation.m` reads the base images and produces rotated images in its configured destination folder.
-- `smajram_blur.m`, `smajram_combination.m`, and `smajram_outline.m` use the rotated images as their source and produce their respective output folders. Configure each script's `source_folder` to the exact local rotation_folder name.
-
-The combination and outline scripts are separate transformations of the rotated images; neither uses the other's output as its input.
+- `prepare_smajram_resources.m` reads the source workbook and generates the MAT resources required by the character generator.
+- `generate_smajram_characters.m` uses `font_list50.mat` and `shah_ajram240.mat` to produce the base images in `MainE`.
+- `smajram_rotation.m` reads the base images and produces rotated images in its configured destination folder `RotE`.
+- `smajram_blur.m`, `smajram_combination.m`, and `smajram_outline.m` use rotated images as their source and produce their respective output folders. Configure each script's `source_folder` to the exact local rotation-folder name.
+- The Combination and Outline scripts are separate transformations of the rotated images; neither uses the other's output as its input.
+- `analyze_smajram_folder.m` can analyze a selected folder independently of dataset category.
+- `smajram_archive_sha256.m` operates on archive files and does not depend on the image-generation scripts.
 
 ## Configuration
 
@@ -154,9 +172,16 @@ The extracted label for this example is `Naon`.
 
 The technical checks help identify file and image anomalies; they do not establish that every image is semantically correct or that every rendered character is visually accurate. Before running it, configure the root folder, target folder, ground-truth workbook and sheet, and technical-specification output in the ground-truth script.
 
+## Folder Analysis and Archive Integrity
+
+`analyze_smajram_folder.m` lets users select or specify a dataset folder for image-level and folder-level analysis. Its Excel report includes image dimensions and channels, image class, gray-level statistics, counts and percentages of literal 0 and 255 channel samples, saturated-pixel counts, SHA-256 image hashes, exact duplicate groups (verified by direct pixel-array comparison), and a summary sheet. The presence of 0 or 255 values is reported as a statistic and is not automatically treated as an error.
+
+`smajram_archive_sha256.m` computes SHA-256 checksums for archive files and produces checksum/report outputs. The utility can be used to verify and document archive integrity independently of dataset generation.
+
 ## Output
 
 The software generates PNG character images in separate folders for base images and supported transformations.
+The optional `alarm1.m` utility plays `sound-gitar.mp3` as an audible notification when called by a user or placed at the end of a long-running script. It is a convenience tool and is not part of image generation.
 
 In the documented production configuration, the complete SMAjram dataset comprises 19,872,000 images. Actual output counts depend on the configured parameters and input files.
 
@@ -176,11 +201,22 @@ The MIT License applies to the SMAjram software source code. It does not grant p
 
 The MATLAB license and any MathWorks product licenses are separate from the SMAjram software license. Users must have their own valid licenses for MATLAB and any required toolboxes.
 
+## GitHub Repository
+
+Source code, updates, and issue tracking:
+https://github.com/rafiqshahid/SMAjram/tree/main
+
 ## Citation
 
-If you use SMAjram in your research, cite the software version used. Add the recommended software citation and BibTeX entry here using the finalized software archive metadata and DOI.
+If you use SMAjram software in your research, please cite the software version used.
 
-Until the citation details are finalized, cite the GitHub repository URL and identify the version or commit used.
+### Software archive on Zenodo
+
+Rafique, H. (2026). SMAjram: MATLAB Software for Synthetic Shahmukhi Character Image Generation (Version v1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.23324137
+
+### Dataset (V2)
+
+RAFIQUE, H., & JAVID, T. (2026). SMAjram: A Large-Scale Synthetic OCR Dataset for Punjabi Shahmukhi (Perso-Arabic) Script [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.24317885
 
 ## Support
 
