@@ -28,7 +28,7 @@ In the developer's MATLAB R2026b environment, the additional Java font-directory
 | `generate_smajram_characters.m` | Generates the base character images. |
 | `smajram_rotation.m` | Generates rotated image variants. |
 | `smajram_blur.m` | Generates blurred image variants. |
-| `smajram_combination.m` | Generates image and background intensity combinations (official preserve-original version). |
+| `smajram_combination2.m` | Generates image and background intensity combinations (official preserve-original version). |
 | `smajram_outline.m` | Generates outlined image variants. |
 | `build_smajram_ground_truth_T3.m` | Builds ground truth and technical-specification reports for the configured dataset folder. |
 | `analyze_smajram_folder.m` | General folder-level image analysis, including gray levels, 0/255 sample counts, image statistics, SHA-256, and exact duplicate detection. |
@@ -44,7 +44,7 @@ In the developer's MATLAB R2026b environment, the additional Java font-directory
 | `Shah_AjramnFont_Updated_clean.xlsx` | Source workbook containing character-context and font information. |
 | `sound-gitar.mp3` | Audio file required by `alarm1.m`. Keep it in the working directory when using the alarm utility. |
 
-The repository contains 14 files in total: 10 MATLAB files, 2 MAT resources, 1 Excel workbook (3 sheets), and 1 MP3 audio resource.
+The repository contains 14 files: 10 MATLAB files, 2 MAT resources, 1 Excel workbook (3 sheets), and 1 MP3 audio resource.
 
 ## Input Resources
 
@@ -67,7 +67,7 @@ Correct font configuration is essential for reproducing SMAjram character images
 
 ### Install fonts in Windows first
 
-Install the required fonts in Windows before opening MATLAB. The source workbook `Shah_AjramnFont_Updated_clean.xlsx` contains the font names used by the generation workflow (compatible with Matlab 2024b and Windows 10 and 11).
+Install the required fonts in Windows before opening MATLAB. The source workbook `Shah_AjramnFont_Updated_clean.xlsx` contains the font names used by the generation workflow (compatible with MATLAB 2024b and Windows 10 and 11).
 
 Some fonts are freely available, while others may require access through Adobe Creative Cloud or an applicable Adobe font service. Requirements vary by font. Obtain fonts from appropriate sources and follow their license terms. The software repository does not redistribute font files. Users are responsible for obtaining and installing fonts they are permitted to use.
 
