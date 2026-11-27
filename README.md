@@ -93,7 +93,7 @@ Run the core generation scripts in the following order:
 2. `generate_smajram_characters.m`
 3. `smajram_rotation.m`
 4. `smajram_blur.m`
-5. `smajram_combination.m`
+5. `smajram_combination2.m`
 6. `smajram_outline.m`
 
 Run `build_smajram_ground_truth_T3.m` separately for the dataset folder and worksheet configured in its settings. The analyzer and archive checksum utility are independent post-generation tools. `alarm1.m` may be called at the end of a long-running job; its companion MP3 must be available in MATLAB's current working directory.
@@ -103,7 +103,7 @@ Run `build_smajram_ground_truth_T3.m` separately for the dataset folder and work
 - `prepare_smajram_resources.m` reads the source workbook and generates the MAT resources required by the character generator.
 - `generate_smajram_characters.m` uses `font_list50.mat` and `shah_ajram240.mat` to produce the base images in `MainE`.
 - `smajram_rotation.m` reads the base images and produces rotated images in its configured destination folder `RotE`.
-- `smajram_blur.m`, `smajram_combination.m`, and `smajram_outline.m` use rotated images as their source and produce their respective output folders. Configure each script's `source_folder` to the exact local rotation-folder name.
+- `smajram_blur.m`, `smajram_combination2.m`, and `smajram_outline.m` use rotated images as their source and produce their respective output folders. Configure each script's `source_folder` to the exact local rotation folder name.
 - The Combination and Outline scripts are separate transformations of the rotated images; neither uses the other's output as its input.
 - `analyze_smajram_folder.m` can analyze a selected folder independently of dataset category.
 - `smajram_archive_sha256.m` operates on archive files and does not depend on the image-generation scripts.
@@ -128,7 +128,7 @@ The Blur, Combination, and Outline scripts support batch processing of selected 
 - Use non-overlapping source-index ranges for successive batches, and follow the matching source-index and output-ID ranges in the generation guide. Do not estimate or reuse ranges from another category.
 - Set `destination_folder` to the intended output folder. Batches can share the same destination folder when their output-ID ranges don't overlap.
 - Existing output filenames are protected in the generation scripts: if a generated filename already exists, the script stops rather than overwriting it.
-- The scripts do not automatically resume an interrupted batch or roll back files already generated before an error. After an interruption, inspect the output folder and configuration before deciding how to continue; do not simply rerun the same range into a folder containing generated files.
+- The scripts do not automatically resume an interrupted batch or roll back files already generated before an error. After an interruption, inspect the output folder and configuration before deciding how to continue; don't simply rerun the same range into a folder that already contains generated files.
 
 ### Outputs per selected input
 
@@ -137,7 +137,7 @@ With the default transformation parameters, each selected input produces:
 | Script | Outputs per input | Expected output count |
 |---|---:|---|
 | `smajram_blur.m` | 4 | `numel(img_list) * 4` |
-| `smajram_combination.m` | 13 | `numel(img_list) * 13` |
+| `smajram_combination2.m` | 13 | `numel(img_list) * 13` |
 | `smajram_outline.m` | 37 | `numel(img_list) * 37` |
 
 Before starting a batch, check that the number of IDs from `output_id_start` through `output_id_end` matches the calculated output count. The scripts validate this configuration and stop if the counts don't match.
@@ -176,7 +176,7 @@ The technical checks help identify file and image anomalies; they do not establi
 
 `analyze_smajram_folder.m` lets users select or specify a dataset folder for image-level and folder-level analysis. Its Excel report includes image dimensions and channels, image class, gray-level statistics, counts and percentages of literal 0 and 255 channel samples, saturated-pixel counts, SHA-256 image hashes, exact duplicate groups (verified by direct pixel-array comparison), and a summary sheet. The presence of 0 or 255 values is reported as a statistic and is not automatically treated as an error.
 
-`smajram_archive_sha256.m` computes SHA-256 checksums for archive files and produces checksum/report outputs. The utility can be used to verify and document archive integrity independently of dataset generation.
+`smajram_archive_sha256.m` computes SHA-256 checksums for archive files and produces checksum/report outputs. The utility can verify and document archive integrity independently of dataset generation.
 
 ## Output
 
